@@ -73,14 +73,35 @@ struct PromptCardView: View {
                     .foregroundStyle(.secondary)
             }
             Spacer()
-            Text("\(prompt.category.emoji) \(prompt.category.rawValue)")
-                .font(.caption.bold())
-                .padding(.horizontal, 8)
-                .padding(.vertical, 4)
-                .background(AppTheme.yellow.opacity(0.4), in: Capsule())
-                .foregroundStyle(AppTheme.ink)
+            HStack(spacing: 6) {
+                priceBadge
+                categoryBadge
+            }
         }
         .font(.subheadline)
+    }
+
+    private var priceBadge: some View {
+        Text(priceLabel)
+            .font(.caption.bold())
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background(prompt.price == nil ? AppTheme.ink.opacity(0.06) : AppTheme.orange, in: Capsule())
+            .foregroundStyle(prompt.price == nil ? Color.secondary : Color.white)
+    }
+
+    private var priceLabel: String {
+        guard let price = prompt.price else { return "Free" }
+        return String(format: "$%.2f", price)
+    }
+
+    private var categoryBadge: some View {
+        Text("\(prompt.category.emoji) \(prompt.category.rawValue)")
+            .font(.caption.bold())
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background(AppTheme.yellow.opacity(0.4), in: Capsule())
+            .foregroundStyle(AppTheme.ink)
     }
 
     private func relativeTime(_ date: Date) -> String {

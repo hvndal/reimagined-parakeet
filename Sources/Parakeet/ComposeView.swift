@@ -6,6 +6,7 @@ struct ComposeView: View {
 
     @State private var promptText = ""
     @State private var outputText = ""
+    @State private var priceText = ""
     @State private var selectedCategory = PromptCategory.writing
 
     private var trimmedPrompt: String {
@@ -15,6 +16,10 @@ struct ComposeView: View {
     private var trimmedOutput: String? {
         let trimmed = outputText.trimmingCharacters(in: .whitespacesAndNewlines)
         return trimmed.isEmpty ? nil : trimmed
+    }
+
+    private var parsedPrice: Double? {
+        Double(priceText.trimmingCharacters(in: .whitespaces))
     }
 
     var body: some View {
@@ -36,6 +41,13 @@ struct ComposeView: View {
                     }
                     .pickerStyle(.menu)
                 }
+                Section("Marketplace (dummy)") {
+                    TextField("Price (optional)", text: $priceText)
+                        .keyboardType(.decimalPad)
+                    Text("Leave empty for free. Dummy only — no real payments.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
             }
             .navigationTitle("New prompt")
             .toolbar {
@@ -44,7 +56,7 @@ struct ComposeView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Post") {
-                        store.addPrompt(prompt: trimmedPrompt, output: trimmedOutput, category: selectedCategory)
+                        store.addPrompt(prompt: trimmedPrompt, output: trimmedOutput, category: selectedCategory, price: parsedPrice)
                         dismiss()
                     }
                     .disabled(trimmedPrompt.isEmpty)

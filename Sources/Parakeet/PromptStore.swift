@@ -7,8 +7,8 @@ final class PromptStore: ObservableObject {
         self.prompts = prompts
     }
 
-    func addPrompt(prompt: String, output: String?, category: PromptCategory, username: String = MockData.currentUser) {
-        let newPrompt = Prompt(username: username, category: category, prompt: prompt, output: output)
+    func addPrompt(prompt: String, output: String?, category: PromptCategory, price: Double? = nil, username: String = MockData.currentUser) {
+        let newPrompt = Prompt(username: username, category: category, prompt: prompt, output: output, price: price)
         prompts.insert(newPrompt, at: 0)
     }
 
