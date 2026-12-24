@@ -28,6 +28,7 @@ struct Prompt: Identifiable, Equatable {
     let category: PromptCategory
     let prompt: String
     let output: String?
+    let price: Double?
     let createdAt: Date
     var likes: Int
     var likedByMe: Bool
@@ -38,6 +39,7 @@ struct Prompt: Identifiable, Equatable {
         category: PromptCategory,
         prompt: String,
         output: String? = nil,
+        price: Double? = nil,
         createdAt: Date = Date(),
         likes: Int = 0,
         likedByMe: Bool = false
@@ -47,6 +49,7 @@ struct Prompt: Identifiable, Equatable {
         self.category = category
         self.prompt = prompt
         self.output = output
+        self.price = price
         self.createdAt = createdAt
         self.likes = likes
         self.likedByMe = likedByMe
@@ -80,6 +83,7 @@ enum MockData {
                 category: .coding,
                 prompt: "Roast my code in the style of a disappointed head of department",
                 output: "This variable is named data2_FINAL. I have questions.",
+                price: 2.99,
                 createdAt: now.addingTimeInterval(-21_600),
                 likes: 87
             ),
@@ -88,6 +92,7 @@ enum MockData {
                 category: .marketing,
                 prompt: "Write a launch tweet for my AI app that doesn't sound cringe",
                 output: "we put the 'ai' in 'aitch-ee-oh-oh'. anyway here's the link ⬇️",
+                price: 4.99,
                 createdAt: now.addingTimeInterval(-43_200),
                 likes: 203
             ),
@@ -104,6 +109,7 @@ enum MockData {
                 category: .design,
                 prompt: "Suggest a colour palette for a brutalist coffee brand",
                 output: "espresso #3B2F2F, cream #FFF3E0, accent orange #FA520F",
+                price: 1.99,
                 createdAt: now.addingTimeInterval(-172_800),
                 likes: 91
             )
